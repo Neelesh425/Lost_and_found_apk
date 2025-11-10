@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found - Dumka Engineering College</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-search-location"></i>
+                <span>Lost & Found DEC</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#lost" class="nav-link">Lost Items</a>
+                <a href="#found" class="nav-link">Found Items</a>
+                <button id="loginBtn" class="btn-primary">Login</button>
+                <button id="logoutBtn" class="btn-secondary hidden">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Login / Register</h2>
+                <form id="authForm">
+                    <input type="email" id="email" placeholder="College Email (e.g., student@dec.edu.in)" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <button type="button" id="registerBtn" class="btn-secondary">Register</button>
+                </form>
+                <p id="authMessage"></p>
+            </div>
+        </div>
+
+        <!-- Home Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Lost & Found at Dumka Engineering College</h1>
+                <p>Report lost items, discover found ones, and reconnect with your belongings.</p>
+                <button id="getStartedBtn" class="btn-primary">Get Started</button>
+            </div>
+        </section>
+
+        <!-- Dashboard (Hidden until login) -->
+        <section id="dashboard" class="dashboard hidden">
+            <div class="container">
+                <h2>Welcome, <span id="userName"></span>!</h2>
+                <div class="post-form">
+                    <h3>Post an Item</h3>
+                    <form id="postForm">
+                        <select id="itemType" required>
+                            <option value="">Select Type</option>
+                            <option value="lost">Lost Item</option>
+                            <option value="found">Found Item</option>
+                        </select>
+                        <input type="text" id="title" placeholder="Item Title (e.g., Black Backpack)" required>
+                        <textarea id="description" placeholder="Description & Location" required></textarea>
+                        <input type="date" id="date" required>
+                        <input type="file" id="image" accept="image/*">
+                        <button type="submit" class="btn-primary">Post Item</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lost Items -->
+        <section id="lost" class="items-section">
+            <div class="container">
+                <h2>Lost Items</h2>
+                <input type="text" id="lostSearch" placeholder="Search lost items...">
+                <ul id="lostList" class="items-grid"></ul>
+            </div>
+        </section>
+
+        <!-- Found Items -->
+        <section id="found" class="items-section">
+            <div class="container">
+                <h2>Found Items</h2>
+                <input type="text" id="foundSearch" placeholder="Search found items...">
+                <ul id="foundList" class="items-grid"></ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Item Modal -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modalImage" src="" alt="Item Image">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+            <p id="modalDate"></p>
+            <p id="modalContact">Contact: <span id="modalEmail"></span></p>
+            <button id="contactBtn" class="btn-primary">Send Message</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Dumka Engineering College Lost & Found. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
